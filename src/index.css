@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #260710;
+  --color-burgundy: #45101e;
+  --color-wine: #742c39;
+  --color-rosewood: #a4545b;
+  --color-rosegold: #d58184;
+  --color-blush: #e4c5c9;
+  --color-ivory: #fcf9f9;
+  --color-silk: #f6eff0;
+  --color-petal: #efe4e6;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Montserrat", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #fcf9f9;
+    color: #260710;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #fcf9f9;
+    color: #260710;
+  }
+
+  /* Subtle luxury scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f6eff0;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #a4545b;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #45101e;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-brand {
+  font-family: var(--font-display);
+}
+
+/* Signature rose-gold metallic foil gradient extracted directly from the Avanthi logo */
+.text-rosegold-foil {
+  background: linear-gradient(
+    115deg,
+    #45101e 0%,
+    #8f3e4d 24%,
+    #d58184 48%,
+    #f0cdd1 60%,
+    #a4545b 82%,
+    #45101e 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foilShimmer 9s linear infinite;
+}
+
+.text-rosegold-light {
+  background: linear-gradient(
+    110deg,
+    #f5e4e6 0%,
+    #d58184 30%,
+    #f7dfe2 52%,
+    #c97378 75%,
+    #f5e4e6 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foilShimmer 10s linear infinite;
+}
+
+.bg-rosegold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(213, 129, 132, 0.7) 25%,
+    #e4c5c9 50%,
+    rgba(213, 129, 132, 0.7) 75%,
+    transparent 100%
+  );
+}
+
+.bg-rosegold-gradient {
+  background: linear-gradient(
+    130deg,
+    #45101e 0%,
+    #742c39 38%,
+    #a4545b 72%,
+    #d58184 100%
+  );
+}
+
+@keyframes foilShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Soft film-grain atmospheric sheen for luxury sections */
+.atelier-grain {
+  position: relative;
+}
+.atelier-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(69, 16, 30, 0.9) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .text-rosegold-foil,
+  .text-rosegold-light {
+    animation: none;
+  }
+}
